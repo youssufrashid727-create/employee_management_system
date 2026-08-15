@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head><title>Admin Dashboard</title></head>
+<body>
+    <h2>Admin Dashboard</h2>
+    <p>Welcome, {{ user.username }}.</p>
+    <p><a href="{% url 'admin_attendance' %}">View Attendance Records</a></p>
+    <h3>Pending Leave Requests</h3>
+{% if pending_leaves %}
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Employee</th>
+            <th>Dates</th>
+            <th>Reason</th>
+            <th>Actions</th>
+        </tr>
+        {% for leave in pending_leaves %}
+        <tr>
+            <td>{{ leave.employee.user.username }}</td>
+            <td>{{ leave.start_date }} to {{ leave.end_date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>
+                <form method="post" action="{% url 'approve_leave' leave.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Approve</button>
+                </form>
+                <form method="post" action="{% url 'reject_leave' leave.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Reject</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No pending leave requests.</p>
+{% endif %}
+</body>
+</html>

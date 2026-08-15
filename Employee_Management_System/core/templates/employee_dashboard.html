@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>My Dashboard</title></head>
+<body>
+    <h2>Welcome, {{ user.username }}</h2>
+    {% if user.is_staff %}
+    <p><a href="/admin/">Go to Django Admin</a></p>
+{% endif %}
+    {% if employee %}
+        <p>Department: {{ employee.department.name }}</p>
+        <p>Role: {{ employee.role.title }}</p>
+    {% else %}
+        <p>No employee profile linked to this account.</p>
+    {% endif %}
+    <h3>My Projects</h3>
+{% if employee.projects.all %}
+    <ul>
+        {% for project in employee.projects.all %}
+            <li>{{ project.name }} — {{ project.status }}{% if project.deadline %} (due {{ project.deadline }}){% endif %}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No projects assigned yet.</p>
+{% endif %}
+</body>
+</html>
+{% if messages %}
+    {% for message in messages %}
+        <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+{% endif %}
+
+<form method="post" action="{% url 'check_in' %}">
+    {% csrf_token %}
+    <button type="submit">Check In</button>
+</form>

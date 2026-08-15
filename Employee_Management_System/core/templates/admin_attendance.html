@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Attendance Records</title></head>
+<body>
+    <h2>Attendance — Last 50 Records</h2>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Employee</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Check In</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.employee.user.username }}</td>
+            <td>{{ record.date }}</td>
+            <td>{{ record.status }}</td>
+            <td>{{ record.check_in|default:"—" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
